@@ -1,0 +1,27 @@
+from gerar import pessoa
+import sys
+def h(c): # sRGB hex -> linear
+    c=[int(c[i:i+2],16)/255 for i in(1,3,5)]; return [((x+.055)/1.055)**2.4 if x>.04 else x/12.92 for x in c]
+OM={'caucasian':.6,'african':.2,'asian':.2}
+E=dict(
+ jesus=dict(gen='male',idade={'young':.88,'old':.12},raca=OM,pele=h('#D3A07C'),labio=h('#A85F50'),cabelo=h('#3E2617'),iris='#6B4526',tunica=h('#EFE7D6'),faixa=h('#3468A8'),diagonal=True,saia=1.4,
+   estilo='longo',compr=2.75,passos=14,onda=1.6,fios=4600,largura=.064,barba=1.0,gola=.88,linha=.60,soby=.02,sob=520,extra={'head/head-oval':.5,'mouth/mouth-angles-up':.35,'LR:cheek/cheek-volume-decr':.2,'LR:eyes/eye-scale-incr':.35}),
+ menina=dict(gen='female',idade={'baby':.36,'child':.64},raca=OM,pele=h('#D9A27C'),labio=h('#C4705F'),cabelo=h('#2F1B10'),iris='#5A3A1E',tunica=h('#D9788C'),faixa=h('#F3E3C0'),laco=h('#E8C24A'),
+   estilo='preso',compr=1.35,passos=10,fios=4200,largura=.06,vol=.45,tranca=True,sob=330,sobl=.6,manga=.7,gola=.62,barra=.75,blush=.75,linha=.60,extra={'LR:eyes/eye-scale-incr':.7,'head/head-round':.4,'LR:cheek/cheek-volume-incr':.35,'mouth/mouth-angles-up':.4,'mouth/mouth-scale-horiz-incr':.55,'mouth/mouth-lowerlip-volume-decr':.6,'mouth/mouth-upperlip-volume-decr':.5,'nose/nose-scale-horiz-decr':.4}),
+ menino=dict(gen='male',idade={'baby':.40,'child':.60},raca=OM,pele=h('#C08C66'),labio=h('#A85D4E'),cabelo=h('#1F140D'),iris='#4A2E18',tunica=h('#5E93B8'),faixa=h('#7A4B2A'),
+   estilo='curto',compr=.5,passos=7,fios=5200,largura=.056,onda=1.2,vol=1.0,franja=.9,sob=380,manga=.7,gola=.62,barra=.9,blush=.6,linha=.56,extra={'LR:eyes/eye-scale-incr':.6,'head/head-round':.3,'LR:cheek/cheek-volume-incr':.25,'mouth/mouth-angles-up':.4,'mouth/mouth-scale-horiz-incr':.55,'mouth/mouth-lowerlip-volume-decr':.6,'mouth/mouth-upperlip-volume-decr':.5}))
+
+B_=dict(raca=OM,gola=.80,linha=.60,sob=420)
+E['zaqueu']=dict(B_,gen='male',idade={'young':.62,'old':.38},peso='maxweight',pele=h('#CF9870'),labio=h('#A65B4C'),cabelo=h('#2A1A11'),iris='#5B3A1C',tunica=h('#7E3B8C'),faixa=h('#D9A93A'),saia=1.75,
+   estilo='curto',compr=.45,passos=7,fios=3600,largura=.06,onda=1,vol=.7,franja=.5,barba=.62,nbarba=5200,blush=.8,extra={'head/head-round':.75,'LR:cheek/cheek-volume-incr':.5,'LR:eyes/eye-scale-incr':.65,'mouth/mouth-angles-up':.35,'nose/nose-scale-horiz-incr':.35,'nose/nose-volume-incr':.35})
+E['homem']=dict(B_,gen='male',idade={'young':.8,'old':.2},pele=h('#B9835C'),labio=h('#96564A'),cabelo=h('#19110C'),iris='#3E2715',tunica=h('#7C8A4A'),faixa=h('#6B4226'),saia=1.4,
+   estilo='curto',compr=.55,passos=7,fios=4200,largura=.06,onda=1.6,vol=1,franja=.7,barba=.8,extra={'head/head-square':.45,'LR:eyes/eye-scale-incr':.35,'nose/nose-scale-vert-incr':.3})
+E['mulher']=dict(B_,gen='female',idade={'young':1.0},pele=h('#CF9C78'),labio=h('#B4574E'),cabelo=h('#2B1A12'),iris='#54351B',tunica=h('#2F8C86'),faixa=h('#E2C48A'),saia=1.35,
+   estilo='longo',compr=2.9,passos=14,onda=2,fios=4200,largura=.066,sobl=.7,blush=.7,extra={'head/head-oval':.6,'LR:eyes/eye-scale-incr':.6,'mouth/mouth-angles-up':.3})
+E['velho']=dict(B_,gen='male',idade={'young':.25,'old':.75},pele=h('#C99A78'),labio=h('#A06A5C'),cabelo=h('#CFC8BC'),iris='#4C3A28',tunica=h('#A89272'),faixa=h('#5B4636'),saia=1.4,
+   estilo='curto',compr=.55,passos=7,fios=3800,largura=.06,onda=1,vol=.8,franja=.3,linha=.72,barba=1.5,extra={'head/head-oval':.4,'LR:eyes/eye-scale-incr':.3})
+def leve(o,**k): 
+    o=dict(o); o.update(lod=1,fios=950,largura=.15,passos=8 if o['estilo']=='longo' else 6,nbarba=900,lbarba=.065,sbarba=4,sob=90); o['sobl']=o.get('sobl',1)*1.2; o.update(k); return o
+for n in list(E): E[n+'_l']=leve(E[n])
+E['menina_l'].update(estilo='preso'); 
+for n in (sys.argv[1:] or E): pessoa(n,E[n])

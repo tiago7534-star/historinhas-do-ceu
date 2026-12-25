@@ -1,0 +1,6 @@
+gente_*
+node_modules
+cache
+voz_*
+*.mp4
+*.wav

@@ -1,0 +1,43 @@
+// ================= elenco
+const P={};const TINTA=(r,g,b)=>({roupa:new THREE.Color(r,g,b)});
+async function novo(id,arq,t){const p=await carregar(arq,S,t);p.g.visible=false;p.id=id;p.lo=arq.endsWith('_l');P[id]=p;const e=p.M.olhos,ey=(e[0][1]+e[1][1])/2,H=p.X.head,hy=ey-H.y,hz=e[0][2]-H.z;const tipo=arq.replace('_l','');const a=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;p.O.head.add(o);return o;};
+ if(tipo==='zaqueu'){const tu=M_.pano('#8C2F55'),t2=M_.pano('#D9A93A'),n=p.lo?18:40;const R0=.103;for(let i=0;i<4;i++){const o=a(new THREE.TorusGeometry(R0+.004*(i%2),.031-.002*i,10,n),i===1?t2:tu,0,hy+.093+i*.030,hz-.092);o.rotation.set(Math.PI/2+.10*(i%2?1:-1)-.10,.09*(i%2?1:-1),0);o.scale.y=1.12;}const d=a(new THREE.SphereGeometry(.100,24,14,0,6.3,0,1.6),tu,0,hy+.165,hz-.092);d.scale.set(1,.72,1.12);const j=a(new THREE.SphereGeometry(.019,14,10),std({color:'#1FA37A',roughness:.1}),0,hy+.128,hz+.052);j.scale.z=.6;const j2=a(new THREE.TorusGeometry(.021,.005,8,20),M_.ouro,0,hy+.128,hz+.052);p.O.head.scale.setScalar(1.13);}
+ if(tipo==='homem'){const o=a(new THREE.TorusGeometry(.107,.012,8,30),M_.pano('#8C3B2A'),0,hy+.085,hz-.085);o.rotation.x=Math.PI/2-.12;o.scale.set(1,1.14,1.7);}
+ if(tipo==='mulher'){const o=a(new THREE.TorusGeometry(.104,.009,8,30),M_.ouro,0,hy+.088,hz-.080);o.rotation.x=Math.PI/2-.14;o.scale.set(1,1.14,1.6);}
+ return p;}
+for(const n of['jesus','menina','menino','zaqueu','homem','mulher','velho']){await novo(n,n);await novo(n+'_l',n+'_l');}
+{const t=[['homem',1.5,.62,.55],['mulher',2.6,.62,.55],['velho',.8,.9,1.25],['homem',.75,1.0,2.3],['mulher',3.4,.95,.5],['velho',1.3,.75,.6],['homem',1.7,1.25,1.5],['mulher',1.6,.55,1.3],['menino',2.2,.9,.45],['menina',.55,1.4,1.3]];let i=0;for(const [a,r,g,b] of t)await novo('c'+i++,a+'_l',TINTA(r,g,b));}
+const ZE=.74; const ESC=new Proxy({},{get:(o,k)=>o[k]??1});for(const k in P)if(k.startsWith('zaqueu'))ESC[k]=ZE;['c0','c3','c6'].forEach((k,i)=>ESC[k]=[1.02,.95,.98][i]);
+// ================= poses
+let usados=[],B=[0,0,0],QF='n',LO=false;
+const use=(id)=>{const n=(LO&&P[id+'_l'])?id+'_l':id,p=P[n];usados.push(n);p.g.scale.setScalar(ESC[n]);p.g.rotation.set(0,0,0);for(const b of['spine03','spine01','root'])p.O[b].rotation.set(0,0,0);p.perna('L',0,0);p.perna('R',0,0);p.dedos('L',.8);p.dedos('R',.8);p.cabeca(0,0,0);relax(p,0);p.O.spine03.rotation.x=Math.sin(TT*2+p.seed)*.012;return p;};
+let TT=0;
+const pos=(p,x,z,r=0,y=null)=>{p.g.position.set(x,y===null?G(x,z):y,z);p.g.rotation.y=r;return p;};
+const relax=(p,s=0)=>{const w=.04*Math.sin(TT*1.6+s);p.braco('L',[.22,-1,.05+w],[.08,-1,.24]);p.braco('R',[-.22,-1,.05-w],[-.08,-1,.24]);};
+const seeds={};let sn=0;const seed=p=>seeds[p.id]??=(sn+=1.37);
+const pis=(p,o=0)=>{const x=(TT+seed(p)+o)%3.3;return x<.17?Math.sin(x/.17*Math.PI):0;};
+const cara=(p,o={},fala=false)=>{const c={sorriso:.55,...o};if(!('pisca' in o))c.pisca=pis(p);if(fala){c.abre=.85*B[0]+(o.abre||0)*.3;c.largo=.5*B[1];c.bico=.7*B[2];c.sorriso=c.sorriso*(1-.35*B[0]);c.sobe=(c.sobe||0)+.25*B[0];}p.cara(c);};
+// vira a cabeça e os olhos para um ponto
+const mira=(p,x,y,z,k=.8)=>{p.g.updateMatrixWorld(true);const v=new THREE.Vector3(x,y,z);p.g.worldToLocal(v);const e=p.M.olhos[0],dx=v.x,dy=v.y-e[1],dz=v.z;const ya=Math.max(-1,Math.min(1,Math.atan2(dx,dz)*k)),pi=Math.max(-.75,Math.min(.6,-Math.atan2(dy,Math.hypot(dx,dz))*k));const f=p===FAL;p.cabeca(pi+(f?.05*B[0]-.03*Math.sin(TT*2.3):.015*Math.sin(TT*1.2+seed(p))),ya+(f?.05*Math.sin(TT*1.7):.02*Math.sin(TT*.9+seed(p))),(f?.05:.02)*Math.sin(TT*1.5+seed(p)));p.olhar(x,y,z);};
+let FAL=null;
+const fala=(p,o={})=>{FAL=p;cara(p,o,true);};
+const gesto=(p,a=1,f=1)=>{const s=Math.sin(TT*3.1*f),c=Math.sin(TT*2.3*f+1);p.braco('L',[.34,-1,.22],[.18+.12*c,-.15+.32*s*a,.9],[0,0,0],-.7);p.braco('R',[-.34,-1,.22],[-.18-.12*s,-.15+.32*c*a,.9],[0,0,0],.7);p.dedos('L',.45);p.dedos('R',.45);};
+const abertos=(p,k=1)=>{p.braco('L',[.30+.6*k,-1+.45*k,.1+.45*k],[.1+.45*k,-1+.85*k,.3+.6*k],[0,0,0],-.6*k);p.braco('R',[-.30-.6*k,-1+.45*k,.1+.45*k],[-.1-.45*k,-1+.85*k,.3+.6*k],[0,0,0],.6*k);p.dedos('L',.35);p.dedos('R',.35);};
+const aceno=(p,l='R',f=8,al=1)=>{const s=l==='L'?1:-1;p.braco(l,[.62*s,.30*al,.35],[(.12+.32*Math.sin(TT*f+seed(p)))*s,1,.18],[0,0,0],0);p.dedos(l,.15);};
+const aponta=(p,l,d,mao=.0)=>{p.braco(l,[d[0],d[1]-.12,d[2]],d);p.dedos(l,1.3);const L=l;for(let j=1;j<=3;j++)p.O[`finger2-${j}.${L}`].quaternion.identity();};
+const juntas=(p,s=1)=>{p.braco('L',[.22,-1,.25],[-.45*s,.35,.75]);p.braco('R',[-.22,-1,.25],[.45*s,.32,.75]);};
+const orar=(p)=>{p.braco('L',[.26,-1,.22],[-.52,.95,.62]);p.braco('R',[-.26,-1,.22],[.52,.95,.62]);p.dedos('L',.1);p.dedos('R',.1);};
+const peito=(p,l='R')=>{const s=l==='L'?1:-1;p.braco(l,[.40*s,-1,.10],[-.62*s,.50,.52]);p.dedos(l,.3);};
+const queixo=(p)=>{p.braco('R',[-.18,-1,.35],[.30,1.0,.32]);p.dedos('R',1.0);p.braco('L',[.22,-1,.25],[-.85,.12,.55]);};
+const cintura=(p)=>{p.braco('L',[.75,-1,-.10],[-.62,-.55,.35]);p.braco('R',[-.75,-1,-.10],[.62,-.55,.35]);};
+const passo=(p,f,am=1,s0=0)=>{const w=TT*f+s0,s=Math.sin(w),c=-s;p.perna('L',-.75*s*am-.12*am,(.55+.55*Math.cos(w))*am,.09);p.perna('R',-.75*c*am-.12*am,(.55-.55*Math.cos(w))*am,.09);const e=am>.7?1:0;p.braco('L',[.32,-1,-.7*s*am],e?[.12,-.35,.9-.35*s]:[.10,-1,.3-.45*s*am]);p.braco('R',[-.32,-1,-.7*c*am],e?[-.12,-.35,.9-.35*c]:[-.10,-1,.3-.45*c*am]);p.O.spine03.rotation.x=.12*am*am;return Math.abs(Math.cos(w))*.05*am;};
+const anda=(p,x0,z0,x1,z1,k,f,am=.45,s=0)=>{const x=le(x0,x1,k),z=le(z0,z1,k),b=passo(p,f,am,s);pos(p,x,z,Math.atan2(x1-x0,z1-z0),G(x,z)+b);};
+const senta=(p,x,z,r,q)=>{pos(p,x,z,r,-q);};
+const naMao=(p,l,o,dy=-.05)=>{p.g.updateMatrixWorld(true);const v=new THREE.Vector3(),w=new THREE.Vector3();p.O['wrist.'+l].getWorldPosition(v);p.O['finger3-1.'+l].getWorldPosition(w);v.lerp(w,.9);o.position.set(v.x,v.y+dy,v.z);o.visible=true;return v;};
+const ob={};const objs=new THREE.Group();S.add(objs);ob.bolsa=saco(objs,0,0,0,.78);ob.bolsa2=saco(objs,0,0,0,.78);ob.jarro=vaso(objs,0,0,0,.62);ob.moe=add(moG,M_.ouro,0,0,0,objs);ob.cesta=new THREE.Group();objs.add(ob.cesta);add(new THREE.CylinderGeometry(.22,.15,.15,28),tex(std({color:'#B98A4E'}),'diffuseColor.rgb*=.6+.5*step(.5,fract(vW.y*40.+floor(atan(vW.x,vW.z)*9.)*.5));'),0,.07,0,ob.cesta);for(const [x,z] of[[-.07,0],[.08,.03],[0,-.08]])pao(ob.cesta,x,.13,z,.85);
+ob.pilha=new THREE.Group();objs.add(ob.pilha);pilha(ob.pilha,0,0,0,8);ob.banco=new THREE.Group();objs.add(ob.banco);add(new THREE.BoxGeometry(1.3,.34,.45),mPed,0,.17,0,ob.banco);
+const multi=(n,f)=>{for(let i=0;i<n;i++){const p=use('c'+i);f(p,i);}};
+// multidão de costas (olhando para -z)
+const costas=(z0,n=10,pul=0)=>multi(n,(p,i)=>{const xs=[-1.75,-1.05,-.35,.4,1.1,1.8,-2.45,2.5,-.75,.78];pos(p,xs[i],z0-(i%2)*.45-(i>7?-.35:0),Math.PI+.25*Math.sin(i*2.3));if(i%3===0)aceno(p,i%2?'L':'R',6);cara(p);mira(p,xs[i]*.3,1.9,z0-9,.7);});
+// multidão de frente, acompanhando
+const povo=(n,z0,x0=0,olha=null,rir=.6,an=0)=>multi(n,(p,i)=>{const xs=[-1.3,1.25,-2.05,2.0,-.65,.7,-2.8,2.7,-1.7,1.65],x=x0+xs[i],z=z0-(i%3)*.55-(i>3?.4:0)+(i>7?1.2:0);if(an)pos(p,x,z,0,G(x,z)+passo(p,5.6,.4,i*1.3));else pos(p,x,z,.12*Math.sin(i*3));cara(p,{sorriso:rir});if(olha)mira(p,...olha,.8);});

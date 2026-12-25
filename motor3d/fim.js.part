@@ -1,0 +1,63 @@
+// ================= imagem
+const opt={type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
+const rtBg=new THREE.WebGLRenderTarget(W,H,{...opt,samples:4}),rtS=new THREE.WebGLRenderTarget(W,H,opt),rtT=new THREE.WebGLRenderTarget(W,H),rb=new THREE.WebGLRenderTarget(960,540,opt),rc=rb.clone();
+const oc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qs=new THREE.Scene(),QV='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const mat=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:QV,fragmentShader:'varying vec2 u;'+f,depthTest:false,depthWrite:false,toneMapped:false});
+const mb=mat({t:{value:null},d:{value:new THREE.Vector2()}},'uniform sampler2D t;uniform vec2 d;void main(){vec4 s=vec4(0.);float w=0.;for(int i=-12;i<=12;i++){float k=exp(-float(i*i)/60.);s+=min(texture2D(t,u+d*float(i)),vec4(6.))*k;w+=k;}gl_FragColor=s/w;}');
+const mc=mat({t:{value:null}},'uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);}');
+const mt=mat({t:{value:null},z:{value:1},o:{value:new THREE.Vector2()},v:{value:.36},so:{value:0},ra:{value:0},T:{value:0},gl:{value:new THREE.Vector3()},fd:{value:1}},`uniform sampler2D t;uniform float z,v,so,ra,T,fd;uniform vec2 o;uniform vec3 gl;
+vec3 aces(vec3 c){c*=1.08/.6;c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c;vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.4329510)+.238081;c=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b);return clamp(c,0.,1.);}
+void main(){vec3 c=texture2D(t,(u-.5)/z+.5+o).rgb;if(ra>0.){vec2 p=(u-vec2(.02,1.12))*vec2(1.78,1.);float a=atan(p.y,p.x);float r=.55+.45*sin(a*23.+T*.35)*sin(a*41.-T*.22);c+=vec3(1.,.82,.5)*ra*r*.34*smoothstep(1.7,.1,length(p));}
+if(gl.z>0.){vec2 p=(u-gl.xy)*vec2(1.78,1.);float d=length(p);c+=vec3(1.,.72,.32)*gl.z*(.42+.08*sin(T*3.))*exp(-d*d*16.);}
+c=aces(c);c=mix(c*12.92,1.055*pow(max(c,vec3(.0031308)),vec3(.41666))-.055,step(.0031308,c));vec2 q=(u-.5)*vec2(1.05,.95);float e=dot(q,q);c*=1.-v*smoothstep(.12,.55,e)*vec3(.9,1.,1.05);if(so>0.)c=mix(c,vec3(1.,.96,.88),so*smoothstep(.10,.34,e));gl_FragColor=vec4(c*fd,dot(c,vec3(.299,.587,.114)));}`);
+const mx=mat({t:{value:null},p:{value:new THREE.Vector2(1/W,1/H)}},`uniform sampler2D t;uniform vec2 p;void main(){vec3 L=vec3(.299,.587,.114);vec4 M=texture2D(t,u);float a=texture2D(t,u+vec2(-.5,-.5)*p).a,b=texture2D(t,u+vec2(.5,-.5)*p).a,c=texture2D(t,u+vec2(-.5,.5)*p).a,d=texture2D(t,u+vec2(.5,.5)*p).a;float m=M.a,mn=min(m,min(min(a,b),min(c,d))),mx=max(m,max(max(a,b),max(c,d)));if(mx-mn<max(.03,mx*.08)){gl_FragColor=vec4(M.rgb,1.);return;}
+vec2 r=vec2(-((a+b)-(c+d)),((a+c)-(b+d)));float e=max((a+b+c+d)*.03125,.0078125),i=1./(min(abs(r.x),abs(r.y))+e);r=clamp(r*i,-8.,8.)*p;vec3 A=.5*(texture2D(t,u+r*(-.16667)).rgb+texture2D(t,u+r*.16667).rgb),B=A*.5+.25*(texture2D(t,u-r*.5).rgb+texture2D(t,u+r*.5).rgb);float l=dot(B,L);gl_FragColor=vec4((l<mn||l>mx)?A:B,1.);}`);
+const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mb);qs.add(quad);
+const passe=(m,alvo)=>{quad.material=m;R.setRenderTarget(alvo);R.render(qs,oc);};
+const chaoS=new THREE.Mesh(new THREE.PlaneGeometry(60,60,120,120).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:.42,color:'#2a1608'}));chaoS.receiveShadow=true;S.add(chaoS);let chz=null;
+const poeChao=(x,z,s)=>{const k=x+','+z+s;if(chz===k)return;chz=k;const p=chaoS.geometry.attributes.position;for(let i=0;i<p.count;i++){const a=(i%121)*.5-30,b=(i/121|0)*.5-30;p.setXYZ(i,a+x,s==='casa'||SETS[s]?.02:G(a+x,b+z)+.012,b+z);}p.needsUpdate=true;chaoS.geometry.computeBoundingSphere();};
+const luzes=(s,cl='dia')=>{const c=s==='casa'||s==='moe'||!!(SETS[s]&&SETS[s].interior);sol.intensity=c?2.0:2.7;sol.color.set(c?'#FFDDB0':'#FFE6C4');S.environmentIntensity=c?.62:.72;SOL.set(...(s==='casa'?[-.35,.75,.75]:s==='moe'?[-.5,.8,-.1]:[-.62,.62,.62])).normalize();S.fog.near=c?900:SETS[s]?60:22;S.fog.far=c?1000:SETS[s]?420:190;frente.intensity=s==='moe'?.3:c?.8:.95;frente.color.set('#EAF0FF');S.fog.color.set('#F3D3A6');const u=ceu.material.uniforms;u.n.value=cl==='noite'?1:0;u.am.value=cl==='amanhecer'?1:0;if(cl==='noite'){sol.intensity=c?.9:1.05;sol.color.set(c?'#FFB868':'#9DB8FF');S.environmentIntensity=.20;frente.intensity=.42;frente.color.set(c?'#FFC98A':'#B9CBFF');S.fog.color.set('#141C33');}if(cl==='amanhecer'){sol.color.set('#FFB98A');sol.intensity*=.9;S.fog.color.set('#EDB59A');S.environmentIntensity*=.85;}};
+const x2=o.getContext('2d');let TXT=[],GL=null,feito='';
+function conjunto(s,on){for(const n in SETS)SETS[n].fixa.visible=on&&n===s.set;for(const n in SETS)SETS[n].viva.visible=!on&&n===s.set;cenario.visible=on&&(s.set==='vila'||s.set==='arv');ceu.visible=on&&(s.set==='vila'||s.set==='arv'||!!(SETS[s.set]&&SETS[s.set].ceu));fig.visible=on&&s.set==='arv'&&!s.fig;casaG.visible=on&&s.set==='casa';banca.visible=on&&!!(s.banca||s.banca2||s.feira);cont.visible=s.set==='moe';tampa.visible=!on;if(s.banca2)banca.position.set(0,0,0);else if(s.feira)banca.position.set(-1.4,0,-1.65);else banca.position.set(0,0,-1.6);}
+const escreve=(t,x,y,k,cor,tam=64)=>{t=tr(t);if(k<=0)return;x2.save();x2.translate(x,y);x2.scale(.7+.3*k,.7+.3*k);x2.globalAlpha=Math.min(1,k);x2.font=`800 ${tam}px Poppins`;x2.textAlign='center';x2.textBaseline='middle';x2.lineJoin='round';x2.lineWidth=tam*.22;x2.strokeStyle='#1B2A4A';x2.strokeText(t,0,0);x2.fillStyle=cor;x2.fillText(t,0,0);x2.restore();};
+function legenda(t,al){if(al<=0)return;x2.globalAlpha=al;x2.font='700 46px Poppins';const w=x2.measureText(t).width,y=985;x2.fillStyle='rgba(27,42,74,.80)';x2.beginPath();x2.roundRect(960-w/2-40,y-47,w+80,94,47);x2.fill();x2.fillStyle='#fff';x2.textAlign='center';x2.textBaseline='middle';x2.fillText(t,960,y+3);x2.globalAlpha=1;}
+const TROCA=globalThis.TROCAS||[];const tr=t=>(TL.txt&&TL.txt[t])??t;
+let ULT=null,LIMPO=false;
+const imagem=(T)=>{TT=T;const C=TL.cenas.findLast(s=>T>=s.ini-1e-6),u0=T-C.ini;B=TL.boca[Math.min(TL.boca.length-1,Math.round(T*TL.fps))];
+ const r=ROT[C.i];let a=0,z=1,nm=r[0],ip=0;for(let j=1;j<r.length;j+=2)if(u0/C.len>=r[j]){a=r[j];nm=r[j+1];ip=j;}{const j=ip?ip+2:1;if(j<r.length)z=r[j];}
+ const s=typeof nm==='string'?T_[nm]:nm;const u=u0-a*C.len,dur=(z-a)*C.len,k=cl(u/dur),CC={...C,fim:dur};
+ for(const n in P)P[n].g.visible=false;for(const n in ob)ob[n].visible=false;MO.forEach(m=>m.visible=false);usados=[];TXT=[];GL=null;FAL=null;LO=!!s.lod;const off=SETS[s.set]?SETS[s.set].x:s.set==='casa'?cx:s.set==='moe'?-300:0;
+ const extra={};s.f(u,k,CC,extra);const us=usados;
+ let cm=s.cam;if(s.din){const e=ea(k)*.5+k*.5;cm=s.din[0].map((v,i)=>le(v,s.din[1][i],e));if(s.luz==='z')cm=[...cm],cm[5]=extra.lz+.2,cm[2]=extra.lz+2.4;}
+ cam.fov=cm[6];cam.position.set(cm[0]+off,cm[1],cm[2]);cam.lookAt(cm[3]+off,cm[4],cm[5]);cam.updateProjectionMatrix();cam.updateMatrixWorld();luzes(s.set,s.clima);ceu.position.x=SETS[s.set]?off:0;frente.position.set(cm[0]+1.2,cm[1]+.6,cm[2]).sub(new THREE.Vector3(cm[3],cm[4],cm[5]));
+ const lz=s.luz==='z'?[extra.lx,extra.lz,6]:s.luz||[0,0,s.set==='moe'?4:2.8];luz(s.set==='moe'?-300:SETS[s.set]?lz[0]+SETS[s.set].x:lz[0],lz[1],lz[2]);if(lz[3]){sol.target.position.y=lz[3];sol.position.y+=lz[3]-.6;sol.target.updateMatrixWorld();}
+ mesaC.visible=true;rico.visible=!!s.rico;comida.visible=!!s.comida;const mostra=l=>{for(const n in P)P[n].g.visible=l.includes(n);};
+ const id=C.i+'/'+ip+(s.din?'d':'');
+ const fgCasa=()=>{ // a mesa fica na frente dos personagens
+  if(s.set==='casa'){casaG.visible=true;casaG.children.forEach(c=>c.userData.v=c.visible);casaG.children.forEach(c=>{if(c!==mesaC&&c!==tampa)c.visible=false;});}
+  if(s.banca||s.banca2||s.feira)banca.visible=true;if(s.fig)fig.visible=true;};
+ const fgVolta=()=>{if(s.set==='casa')casaG.children.forEach(c=>c.visible=c.userData.v);};
+ if(s.din){conjunto(s,true);if(SETS[s.set])SETS[s.set].viva.visible=true;if(s.fig)fig.visible=true;chaoS.visible=false;mostra(us);R.setRenderTarget(rtS);R.render(S,cam);}
+ else{
+  if(feito!==id){feito=id;const gu=objs.visible;objs.visible=false;conjunto(s,true);chaoS.visible=false;if(s.set==='casa')mesaC.visible=false;if(s.banca||s.banca2||s.feira)banca.visible=false;
+   if(s.set==='casa'){} mostra([]);if(s.fundo){usados=[];const l=LO;LO=true;s.fundo();LO=l;mostra(usados);}
+   R.setRenderTarget(rtBg);R.render(S,cam);
+   if(s.bl){let q=rtBg;for(let i=0;i<2;i++)for(const [d,b] of[[[s.bl/960,0],rb],[[0,s.bl/540],rc]]){mb.uniforms.t.value=q.texture;mb.uniforms.d.value.set(...d);passe(mb,b);q=b;}}
+   mesaC.visible=true;objs.visible=gu;if(s.fundo){for(const n in P)P[n].g.visible=false;s.f(u,k,CC,extra);}usados=us;}
+  conjunto(s,false);mostra(us);fgCasa();if(s.set==='moe')cont.visible=true;
+  R.autoClear=false;mc.uniforms.t.value=(s.bl?rc:rtBg).texture;R.setRenderTarget(rtS);R.clear();passe(mc,rtS);R.clearDepth();
+  chaoS.visible=!s.bl||s.bl<1&&s.set==='vila';if(chaoS.visible)poeChao(off,s.set==='arv'?28:0,s.set);if(s.set==='moe')chaoS.visible=false;R.render(S,cam);R.autoClear=true;fgVolta();}
+ const zo=s.zoom||[1,1],pa=s.pan||[0,0,0,0],e=k;const w=mt.uniforms;w.t.value=rtS.texture;w.z.value=Math.max(1,le(zo[0],zo[1],e));w.o.value.set(le(pa[0],pa[2],e),le(pa[1],pa[3],e));const lim=.5-.5/w.z.value;w.o.value.clampScalar(-lim,lim);w.so.value=s.sonho?.9:0;w.ra.value=s.raio?ea((k-.35)/.3)*.9+.1:0;w.T.value=T;if(GL)w.gl.value.set(GL[0]/W,1-GL[1]/H,GL[2]);else w.gl.value.set(0,0,0);
+ let fd=cl(T/.4)*cl((TL.total-T)/.5);if(TROCA.includes(C.i))fd*=cl(u0/.25);if(TROCA.includes(C.i+1))fd*=cl((C.len-u0)/.25);w.fd.value=LIMPO?1:fd;
+ passe(mt,rtT);mx.uniforms.t.value=rtT.texture;passe(mx,null);ULT={C,u0,fd,fala:!!FAL||!!s.idi};};
+const textos=(T)=>{const C=TL.cenas[ULT.C.i],{u0,fd}=ULT;x2.drawImage(c,0,0);
+ x2.globalAlpha=1;for(const t of TXT)escreve(...t);
+ if(globalThis.TITULOS)TITULOS(C.i,u0,C.len,fd);
+ for(const [t0,t1,t] of C.leg)if(T>=t0&&T<t1)legenda(t,cl((T-t0)/.1)*fd);
+ return o.toDataURL('image/jpeg',.93);};
+await document.fonts.load('700 46px Poppins');await document.fonts.load('800 46px Poppins');window.idioma=l=>{LG=l;TL=TLS[l];};
+window.quadro=(T,limpo=false)=>{LIMPO=limpo;imagem(T);if(limpo){x2.drawImage(c,0,0);return o.toDataURL('image/jpeg',.95);}return textos(T);};
+// um quadro em todos os idiomas: só redesenha o 3D quando alguém fala na tela
+window.quadros=T=>{const L=Object.keys(TLS),r=[];L.forEach((l,i)=>{idioma(l);if(i===0||ULT.fala)imagem(T);r.push(textos(T));});return r;};
+window.TLS=TLS;window.TL=TL;window.ready=true;
+</script></html>
