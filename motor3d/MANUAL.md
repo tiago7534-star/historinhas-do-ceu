@@ -26,6 +26,7 @@ Aprovado pelo Tiago em 25/12/2026. Gera, com UMA animação, dois vídeos de ~7 
 
 ## Personagens
 - `const p=use('jesus')` (sempre o mesmo Jesus), `menina`, `menino`, `homem`, `mulher`, `velho`, `zaqueu`; multidão `c0`..`c9`, `povo(n,z,x,olha,riso,andando)`, `costas(z,n)`. Altura: adulto 2,0; criança 1,2.
+- Já definidos em `elenco.py` (gerar com `python3 elenco.py pedro pedro_l joao joao_l maria maria_l egipcio egipcio_l` e carregar com `await novo('pedro','pedro')` etc.): `pedro` (barba grisalha, túnica laranja), `joao` (jovem, verde), `maria` (mãe de Jesus, azul), `egipcio` (estrangeiro de turbante). Histórias já feitas ficam em `historias/<slug>/` (roteiro.py + historia.js.part) e têm cenários prontos para copiar: sala de cima com cortinas ao vento, lamparinas e línguas de fogo, e tanque de batismo com colunata (Pentecostes).
 - Personagem novo: acrescente em `E` no `elenco.py` (idade, pele, cabelo, barba, cores da roupa) antes de `for n in list(E)`, rode `python3 elenco.py nome nome_l` e, no começo da história, `await novo('davi','davi');await novo('davi_l','davi_l');`. Trocar só a cor da roupa: `await novo('pedro','homem',TINTA(1.3,.8,.6))` e o mesmo com `_l`. Protagonistas precisam ser fáceis de distinguir (roupa, cabelo, barba).
 - Pele de tom do Oriente Médio, roupas compridas, nada de texto/logotipo.
 - Posição: `pos(p,x,z,rotação,y)`; andar/correr: `anda(p,x0,z0,x1,z1,k,frequência,amplitude)` (andar .42/6, correr .95/11). Sentado atrás de mesa: baixe o y (ex. -.55) e esconda as pernas.

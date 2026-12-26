@@ -39,7 +39,7 @@ for lg in LGS:
         for f in range(round(c['ini']*FPS),min(N,round((c['ini']+c['len'])*FPS))):
             k=int((f/FPS-c['voz'])*SR);w=x[max(0,k-800):max(0,k+800)]
             if len(w)<1600: continue
-            rm=np.sqrt((w**2).mean());sp=np.abs(np.fft.rfft(w*np.hanning(1600)));fr=np.fft.rfftfreq(1600,1/SR);m=(fr>250)&(fr<3500);ce=(sp[m]*fr[m]).sum()/sp[m].sum();a=min(1,rm/.11);bo[f]=[a,a*np.clip((ce-1100)/700,0,1),a*np.clip((900-ce)/450,0,1)]
+            rm=np.sqrt((w**2).mean());sp=np.abs(np.fft.rfft(w*np.hanning(1600)));fr=np.fft.rfftfreq(1600,1/SR);m=(fr>250)&(fr<3500);ce=(sp[m]*fr[m]).sum()/max(1e-9,sp[m].sum());a=min(1,rm/.11);bo[f]=[a,a*np.clip((ce-1100)/700,0,1),a*np.clip((900-ce)/450,0,1)]
     b=bo.copy();b[1:-1]=.2*bo[:-2]+.6*bo[1:-1]+.2*bo[2:]
     M=Q.marcas(quando,lg);TLS[lg]=dict(total=T,fps=FPS,cenas=C,boca=b.round(3).tolist(),marcas=M,txt=Q.TEXTOS_EN if lg=="en" else {});print(lg,"marcas",M)
 json.dump(TLS,open("tl.json","w"));print("DURAÇÃO",round(T,1),"s =",f"{int(T//60)}:{int(T%60):02d}","quadros",N,"cenas",len(R))

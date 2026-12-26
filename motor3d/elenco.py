@@ -20,6 +20,14 @@ E['mulher']=dict(B_,gen='female',idade={'young':1.0},pele=h('#CF9C78'),labio=h('
    estilo='longo',compr=2.9,passos=14,onda=2,fios=4200,largura=.066,sobl=.7,blush=.7,extra={'head/head-oval':.6,'LR:eyes/eye-scale-incr':.6,'mouth/mouth-angles-up':.3})
 E['velho']=dict(B_,gen='male',idade={'young':.25,'old':.75},pele=h('#C99A78'),labio=h('#A06A5C'),cabelo=h('#CFC8BC'),iris='#4C3A28',tunica=h('#A89272'),faixa=h('#5B4636'),saia=1.4,
    estilo='curto',compr=.55,passos=7,fios=3800,largura=.06,onda=1,vol=.8,franja=.3,linha=.72,barba=1.5,extra={'head/head-oval':.4,'LR:eyes/eye-scale-incr':.3})
+E['pedro']=dict(B_,gen='male',idade={'young':.45,'old':.55},peso='maxweight',pele=h('#BE8A62'),labio=h('#9A5A4A'),cabelo=h('#4A3A2E'),iris='#4A3018',tunica=h('#9A5528'),faixa=h('#2F5A3C'),saia=1.4,
+   estilo='curto',compr=.6,passos=7,fios=4200,largura=.06,onda=2.2,vol=1.1,franja=.4,linha=.66,barba=1.6,extra={'head/head-square':.35,'LR:eyes/eye-scale-incr':.35,'nose/nose-scale-horiz-incr':.3,'nose/nose-volume-incr':.25,'mouth/mouth-angles-up':.25})
+E['joao']=dict(B_,gen='male',idade={'young':1.0},peso='minweight',pele=h('#CC9670'),labio=h('#A65E4E'),cabelo=h('#2A170C'),iris='#5A3A1C',tunica=h('#3F7F5A'),faixa=h('#D2A848'),saia=1.4,
+   estilo='longo',compr=1.5,passos=10,onda=1.4,fios=4200,largura=.062,vol=.9,franja=.6,barba=.25,nbarba=2500,blush=.6,extra={'head/head-oval':.5,'LR:eyes/eye-scale-incr':.55,'mouth/mouth-angles-up':.35})
+E['maria']=dict(B_,gen='female',idade={'young':.55,'old':.45},pele=h('#CF9C78'),labio=h('#A85A50'),cabelo=h('#3A2416'),iris='#54351B',tunica=h('#2E5D9E'),faixa=h('#EDE3CC'),saia=1.35,
+   estilo='longo',compr=2.6,passos=14,onda=1.5,fios=4200,largura=.066,sobl=.7,blush=.55,extra={'head/head-oval':.6,'LR:eyes/eye-scale-incr':.45,'mouth/mouth-angles-up':.35})
+E['egipcio']=dict(B_,gen='male',idade={'young':.5,'old':.5},pele=h('#A8714C'),labio=h('#8A4E40'),cabelo=h('#15100C'),iris='#3A2514',tunica=h('#E8DCC0'),faixa=h('#C2662E'),saia=1.4,
+   estilo='curto',compr=.4,passos=7,fios=3000,largura=.06,onda=1,vol=.6,franja=.2,barba=.5,nbarba=4000,extra={'head/head-oval':.4,'LR:eyes/eye-scale-incr':.35,'mouth/mouth-angles-up':.3})
 def leve(o,**k): 
     o=dict(o); o.update(lod=1,fios=950,largura=.15,passos=8 if o['estilo']=='longo' else 6,nbarba=900,lbarba=.065,sbarba=4,sob=90); o['sobl']=o.get('sobl',1)*1.2; o.update(k); return o
 for n in list(E): E[n+'_l']=leve(E[n])
