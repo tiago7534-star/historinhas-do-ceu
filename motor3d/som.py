@@ -1,5 +1,7 @@
 import json,sys,numpy as np,soundfile as sf
 from roteiro import MUSICA,MULTIDAO,EFEITOS
+import roteiro as _Q
+SUAVE=getattr(_Q,'MUSICA_SUAVE',False)
 LG=sys.argv[1]
 from scipy.signal import lfilter,butter,sosfilt
 TL=json.load(open("tl.json"))[LG];SR=48000;L=int(TL["total"]*SR);C=TL["cenas"];v=np.zeros(L);m=np.zeros((L+SR*8,2));fx=np.zeros((L+SR*8,2));r=np.random.RandomState(2)
@@ -24,7 +26,33 @@ A=dict(alegre=(104,[mai(48),mai(53),mai(55),mai(48),men(57-12),mai(53),mai(55),m
  terno=(76,[mai(53),mai(48),men(50),mai(58-12),mai(53),mai(48),mai(58-12),mai(48)],1.),festa=(116,[mai(55),mai(48),mai(50),mai(55),men(52),mai(48),mai(50),mai(55)],1.),calmo=(72,[mai(48),men(57-12),mai(53),mai(55)],.9))
 NC=len(C);S=MUSICA+[(NC,None)]
 T0=lambda i:C[i]['ini'] if i<NC else TL['total']
-for (a,n),(z,_) in zip(S,S[1:]):
+def piano(n,d=3.2,vel=.6):
+    k=(n,round(d,2),round(vel,2))
+    if k in cache: return cache[k]
+    t=np.arange(int(d*SR))/SR;f=hz(n);y=np.zeros(len(t))
+    for j in range(1,9):
+        fj=j*f*np.sqrt(1+.0004*j*j)
+        if fj>9000: break
+        a=(vel**(.6+.25*j))/j**1.4;dec=(.55+.38*j)*(f/260)**.35
+        y+=a*(np.sin(2*np.pi*fj*t)+.6*np.sin(2*np.pi*fj*1.0006*t+j))*np.exp(-t*dec)
+    y*=np.minimum(1,t/.004)*np.minimum(1,(len(t)-np.arange(len(t)))/2400);y/=max(1e-9,np.abs(y).max());cache[k]=y*vel;return cache[k]
+if SUAVE:
+    for (a,n),(z,_) in zip(S,S[1:]):
+        bpm,ac,g=A[n];B=60/min(92,max(84,bpm*.85));t=T0(a);fim=T0(z);k=0
+        while t<fim-.3:
+            c=ac[k%len(ac)]
+            put(m,t,piano(c[0],4.0,.38),.45,.42)
+            for j,q in enumerate([1,2,3,2]):
+                tt=t+j*B+(.03*r.rand() if j else 0)
+                if tt<fim-.2: put(m,tt,piano(c[q]+24 if q<3 else c[q]+12,2.6,.30+.06*(j==0)+.03*r.rand()),.5,.5+.12*(j%2))
+            for j,q in enumerate([4,3,4] if k%2 else [3,4,3]):
+                if t+(j+1.5)*B<fim-.3 and (k%4<2 or j!=1): put(m,t+(j+1.5)*B,piano(c[q]+24,2.2,.2),.38,.62)
+            t+=4*B;k+=1
+    ir=r.randn(int(1.8*SR))*np.exp(-np.arange(int(1.8*SR))/SR/.45);ir[:int(.012*SR)]=0;ir/=np.sqrt((ir**2).sum())
+    from scipy.signal import fftconvolve
+    for ch in(0,1): m[:,ch]=m[:,ch]+.35*fftconvolve(m[:,ch],np.roll(ir,ch*37))[:len(m)]
+for (a,n),(z,_) in zip(S,S[1:]) if not SUAVE else []:
+    if SUAVE: n={'corre':'terno','festa':'alegre','alegre':'calmo','triste':'triste','terno':'terno','calmo':'calmo'}[n]
     bpm,ac,g=A[n];B=60/bpm;t=T0(a);fim=T0(z);k=0
     while t<fim-.2:
         c=ac[k%len(ac)];dur=min(4*B,fim-t)
@@ -35,7 +63,7 @@ for (a,n),(z,_) in zip(S,S[1:]):
         for j,q in enumerate(pt):
             tt=t+j*B/2
             if tt<fim-.1: put(m,tt,corda(c[q]+(12 if n in('corre','festa') else 0),1.1 if n in('corre','festa','alegre') else 2.4,.45),(.15 if j%4==0 else .10)*g,.35+.3*(j%2))
-        if n in('corre','festa','alegre'):
+        if n in('corre','festa','alegre') and not SUAVE:
             for j in(0,2): 
                 if t+j*B<fim-.1: put(m,t+j*B,corda(c[0]-12,.8,.25),.20*g)
             for j in range(8):
@@ -52,5 +80,5 @@ for i,g in MULTIDAO: murm(i,g)
 exec(EFEITOS)
 m=m[:L];fx=fx[:L];w=np.convolve(np.abs(v)[::48],np.ones(300)/300,'same');w=np.repeat(w,48)[:L];w=np.pad(w,(0,L-len(w)));d=1-.55*np.clip(w/.045,0,1)
 f=np.ones(L);f[-int(1.5*SR):]=np.linspace(1,0,int(1.5*SR))
-rm=np.sqrt((m**2).mean());m*=10**(-31/20)/rm;o=(v[:,None]+m*d[:,None]*1.35+fx*.8)*f[:,None];pk=np.abs(o).max();o=np.tanh(o*1.0/ .98)*.95 if pk>.95 else o
+rm=np.sqrt((m**2).mean());m*=10**((-35 if SUAVE else -31)/20)/rm;o=(v[:,None]+m*d[:,None]*1.35+fx*.8)*f[:,None];pk=np.abs(o).max();o=np.tanh(o*1.0/ .98)*.95 if pk>.95 else o
 sf.write(f"som_{LG}.wav",o,SR);print("pico",pk,"voz",20*np.log10(np.sqrt((v[np.abs(v)>1e-4]**2).mean())),"mus",20*np.log10(rm))

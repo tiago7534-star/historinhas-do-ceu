@@ -24,6 +24,10 @@ Aprovado pelo Tiago em 25/12/2026. Gera, com UMA animação, dois vídeos de ~7 
 - Materiais: `mPed` (pedra), `mMad` (madeira), `M_.ouro`, `M_.pano('#cor')`, `M_.barro`, `M_.couro`, `std({color})`, `tex(std(...),'código GLSL com fb/n2/h2 e vW')`. Peças: `casa`, `arvore`, `vaso`, `mesa`, `saco`, `pao`, `pilha`, `moeda`. Capriche nos cenários novos com o mesmo nível de detalhe da vila (textura com ruído, nunca cor lisa).
 - Animais e objetos que faltarem: modele com formas arredondadas (esferas/lathe deformadas, bastante segmento, textura com ruído, olhos com brilho), num grupo, e confira de perto. Não use blocos low-poly.
 
+## Voz e música (pedido do Tiago, 26/12/2026)
+- Narradora (`n`) com a voz da Dora dos vídeos antigos (Kokoro `pf_dora`; em inglês `af_heart`): linha `KOKORO=...` do `roteiro.py`. Os personagens continuam com as vozes de `VOZES`. Mantenha sempre a linha KOKORO.
+- Música de fundo: piano leve, agudo e alegre, baixinho (`MUSICA_SUAVE=True`). Mantenha essa linha; `MUSICA` só escolhe o clima de cada trecho.
+
 ## Personagens
 - `const p=use('jesus')` (sempre o mesmo Jesus), `menina`, `menino`, `homem`, `mulher`, `velho`, `zaqueu`; multidão `c0`..`c9`, `povo(n,z,x,olha,riso,andando)`, `costas(z,n)`. Altura: adulto 2,0; criança 1,2.
 - Já definidos em `elenco.py` (gerar com `python3 elenco.py pedro pedro_l joao joao_l maria maria_l egipcio egipcio_l` e carregar com `await novo('pedro','pedro')` etc.): `pedro` (barba grisalha, túnica laranja), `joao` (jovem, verde), `maria` (mãe de Jesus, azul), `egipcio` (estrangeiro de turbante). Histórias já feitas ficam em `historias/<slug>/` (roteiro.py + historia.js.part) e têm cenários prontos para copiar: sala de cima com cortinas ao vento, lamparinas e línguas de fogo, e tanque de batismo com colunata (Pentecostes).

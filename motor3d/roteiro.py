@@ -85,6 +85,10 @@ def marcas(quando,lg):
     """tempos (s dentro da fala) que a animação usa em TL.marcas; quando(cena,'palavra',n=1)"""
     if lg=="pt": return dict(dobro=[.5,1.75,3.15,3.95,5.2],uma=1.4,conta=[quando(54,w) for w in("Uma...","duas...","três...","quatro!")])
     return dict(dobro=[quando(10,"one coin"),quando(10,"two"),quando(10,"three"),quando(10,"six"),quando(10,"Of course")],uma=quando(54,"one coin"),conta=[quando(54,w) for w in("One...","two...","three...","four!")])
+# narradora com a voz dos vídeos antigos (Kokoro); personagens continuam com as vozes do motor novo (pedido do Tiago, 26/12/2026)
+KOKORO=dict(pt=dict(n=('pf_dora',1.10)),en=dict(n=('af_heart',1.05)))
+# música de fundo: piano leve, agudo e alegre (pedido do Tiago, 26/12/2026). MUSICA continua escolhendo o clima de cada trecho.
+MUSICA_SUAVE=True
 MUSICA=[(0,'alegre'),(14,'triste'),(17,'corre'),(21,'terno'),(22,'corre'),(25,'triste'),(27,'alegre'),(34,'terno'),(36,'alegre'),(38,'terno'),(43,'festa'),(45,'triste'),(47,'terno'),(54,'alegre'),(55,'terno'),(56,'festa'),(62,'alegre'),(65,'calmo'),(66,'alegre'),(68,'calmo'),(69,'alegre'),(71,'festa')]
 MULTIDAO=[(4,.03),(5,.03),(17,.05),(22,.05),(23,.05),(24,.035),(34,.045),(35,.04),(45,.06),(46,.03),(61,.045),(71,.05)] # murmúrio de gente: (cena, volume)
 EFEITOS=r"""

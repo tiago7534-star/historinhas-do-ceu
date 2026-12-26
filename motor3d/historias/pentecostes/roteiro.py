@@ -80,6 +80,8 @@ def marcas(quando,lg):
     """tempos (s dentro da fala) que a animação usa em TL.marcas"""
     if lg=="pt": return dict(conta=[quando(52,w) for w in("Mil...","dois","três")])
     return dict(conta=[quando(52,w) for w in("One","two","three")])
+KOKORO=dict(pt=dict(n=('pf_dora',1.10)),en=dict(n=('af_heart',1.05)))
+MUSICA_SUAVE=True
 MUSICA=[(0,'alegre'),(4,'terno'),(7,'calmo'),(10,'terno'),(13,'alegre'),(14,'calmo'),(18,'alegre'),(19,'festa'),(21,'triste'),(22,'calmo'),(23,'corre'),(26,'terno'),(28,'festa'),(32,'alegre'),(38,'triste'),(40,'corre'),(42,'terno'),(46,'calmo'),(48,'terno'),(51,'festa'),(54,'terno'),(56,'alegre'),(59,'calmo'),(62,'terno'),(63,'alegre'),(65,'calmo'),(66,'terno'),(67,'alegre'),(68,'festa')]
 MULTIDAO=[(19,.05),(20,.04),(21,.03),(32,.05),(33,.05),(34,.03),(36,.03),(37,.035),(38,.045),(39,.03),(40,.03),(46,.035),(47,.03),(51,.05),(53,.04),(68,.05)]
 EFEITOS=r"""

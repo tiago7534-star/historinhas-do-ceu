@@ -1,6 +1,16 @@
 # grava todas as falas em cada idioma: python3 falas.py [pt] [en]
 import sherpa_onnx as so, numpy as np, soundfile as sf, os, json, subprocess, re, difflib, hashlib, shutil, sys
 from roteiro import FALAS,VOZES,PRONUNCIA
+import roteiro as _Q
+KOK=getattr(_Q,'KOKORO',{})
+if KOK:
+    from kokoro_onnx import Kokoro
+    _K=Kokoro(os.path.expanduser('~/kok/kokoro-v1.0.onnx'),os.path.expanduser('~/kok/voices-v1.0.bin'))
+class _R: pass
+def gera(LG,q,fala,g,v,te):
+    k=KOK.get(LG,{}).get(q)
+    if not k: return t.generate(fala,g)
+    s,sr=_K.create(fala,voice=k[0],speed=k[1]*v/VOZES[q][1]*(1+.01*te),lang='pt-br' if LG=='pt' else 'en-us');o=_R();o.samples=s;o.sample_rate=sr;return o
 R=[l.split("|") for l in FALAS.split("\n")]; assert all(len(l)==3 for l in R),[l for l in R if len(l)!=3]
 d=os.path.expanduser("~/vz/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/")
 t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=d+"duration_predictor.int8.onnx",text_encoder=d+"text_encoder.int8.onnx",vector_estimator=d+"vector_estimator.int8.onnx",vocoder=d+"vocoder.int8.onnx",tts_json=d+"tts.json",unicode_indexer=d+"unicode_indexer.bin",voice_style=d+"voice.bin"),num_threads=2)))
@@ -12,12 +22,12 @@ for LG in sys.argv[1:] or ["pt","en"]:
         q,tx=l[0],l[1 if LG=="pt" else 2]; sid,sp,tom=VOZES[q]; fala=tx
         for a,b in PRONUNCIA.get(LG,{}).items(): fala=fala.replace(a,b)
         alvo=DUR["pt"][i] if LG!="pt" and "pt" in DUR else None  # inglês acompanha o tempo do português
-        h=hashlib.md5(repr((LG,fala,VOZES[q],alvo and round(alvo,2))).encode()).hexdigest()[:12]; out=f"voz_{LG}/{i:02d}.wav"
+        h=hashlib.md5(repr((LG,fala,VOZES[q],alvo and round(alvo,2),KOK.get(LG,{}).get(q))).encode()).hexdigest()[:12]; out=f"voz_{LG}/{i:02d}.wav"
         if not os.path.exists(f"cache/{h}.wav"):
             best=None; v=sp
             for te in range(4):
                 g=so.GenerationConfig(); g.sid=sid; g.speed=v/tom*(1+.01*te); g.num_steps=16; g.extra={"lang":LG}
-                r=t.generate(fala,g); s=np.array(r.samples,np.float32); k=np.where(np.abs(s)>.012)[0]; s=s[max(0,k[0]-900):k[-1]+2500]
+                r=gera(LG,q,fala,g,v,te); s=np.array(r.samples,np.float32); k=np.where(np.abs(s)>.012)[0]; s=s[max(0,k[0]-900):k[-1]+2500]
                 if te==0 and alvo:
                     z=len(s)/r.sample_rate/tom/alvo; v=sp*min(1.15,max(.90,z)); 
                     if not .94<z<1.05: continue
