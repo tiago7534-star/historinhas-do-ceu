@@ -10,7 +10,7 @@ Aprovado pelo Tiago em 25/12/2026. Gera, com UMA animação, dois vídeos de ~7 
 5. Reescreva `historia.js.part` (tomadas `T_`, lista `ROT` com uma entrada por cena, `TROCAS`, `TITULOS`). `bash monta.sh` e veja TODAS as cenas: `node filma.mjs ver 0,1,2@.3,2@.8 pt` gera `q_<cena>.jpg`; junte com `montage ... -tile 3x7 -geometry 660x+3+3 m.jpg` e abra. Confira em inglês as cenas com texto na tela.
 6. Só depois de tudo certo: `bash limpa.sh; setsid nohup bash render.sh pt,en >/dev/null 2>&1 &`. Leva ~2 h. Acompanhe com `sleep 580; ls ok_* | wc -l; tail -qn1 lb_*.txt` até existir `render_fim.txt`. NÃO mexa em cena.html, tl.json nem nas vozes durante o render. Se a sessão cair, apague as pastas `tr_*` sem `ok_*` correspondente e rode de novo: ele continua de onde parou.
 7. Veja grades de cada bloco (`ffmpeg -i b_pt_0.mp4 -vf "fps=0.55,scale=400:-1,tile=7x4" -frames:v 1 g.jpg`). Bloco com defeito: corrija, `rm -r tr_N ok_N` e rode render.sh de novo.
-8. `bash junta.sh pt Nome.mp4` e `bash junta.sh en Name.mp4` (som + vídeo, sempre < 95 MB).
+8. `bash junta.sh pt Nome.mp4` e `bash junta.sh en Name.mp4` (som + vídeo, sempre < 95 MB). O português ganha sozinho, no fim, a tela "Para os pais" (`tela_pais.png`, 12 s) com o QR da página de venda do PDF; o inglês não. Ela não entra no tl.json nem nos capítulos. Vídeo feito por outro motor: `bash tela_pais.sh entrada.mp4 saida.mp4`.
 9. Capas: crie a tomada `T_.capa` (use `pisca:0`, rostos grandes, espaço livre no alto à esquerda) e, no fim da história, `if(location.hash==='#capa')ROT[N]=['capa'];`. Rode `CAPA=1 node filma.mjs limpo N`, depois `python3 capa.py q_N.jpg Capa.jpg "TÍTULO" "linha menor" 70 235 230` e o mesmo em inglês. Abra as duas e confira que o título não cobre rosto nem mão.
 
 ## Tomada

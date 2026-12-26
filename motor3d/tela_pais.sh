@@ -1,0 +1,4 @@
+# bash tela_pais.sh entrada.mp4 saida.mp4 -> põe a tela "Para os pais" com o QR (12 s) no fim de um vídeo 1080p pronto; menos de 95 MB
+cd "$(dirname "$0")"; I=$1; O=$2; T=12; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$I"); K=$(python3 -c "print(min(4000,int((90e6*8/($D+$T)-192000)/1000)))")
+ffmpeg -y -loglevel error -i "$I" -loop 1 -framerate 24 -t $T -i tela_pais.png -filter_complex "[0:v]scale=1920:1080,fps=24,format=yuv420p,setsar=1[a];[1:v]scale=1920:1080,format=yuv420p,setsar=1,fade=t=in:d=0.4,fade=t=out:st=$((T-1)):d=1[b];[a][b]concat=n=2:v=1[v];[0:a]apad=pad_dur=$T[s]" -map "[v]" -map "[s]" -c:v libx264 -preset fast -b:v ${K}k -maxrate 4500k -bufsize 9000k -c:a aac -b:a 192k -movflags +faststart "$O"
+ls -la "$O"; ffprobe -v error -show_entries stream=codec_name,duration -of csv=p=0 "$O"
