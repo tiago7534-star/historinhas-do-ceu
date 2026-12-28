@@ -30,6 +30,10 @@ E['egipcio']=dict(B_,gen='male',idade={'young':.5,'old':.5},pele=h('#A8714C'),la
    estilo='curto',compr=.4,passos=7,fios=3000,largura=.06,onda=1,vol=.6,franja=.2,barba=.5,nbarba=4000,extra={'head/head-oval':.4,'LR:eyes/eye-scale-incr':.35,'mouth/mouth-angles-up':.3})
 E['coxo']=dict(B_,gen='male',idade={'young':.62,'old':.38},peso='minweight',pele=h('#B07A55'),labio=h('#8E5246'),cabelo=h('#2B1E15'),iris='#3E2A18',tunica=h('#A39276'),faixa=h('#5E4A36'),saia=1.4,
    estilo='longo',compr=1.1,passos=9,onda=2.4,fios=4000,largura=.064,vol=1.15,franja=.8,linha=.62,barba=1.25,extra={'head/head-oval':.5,'LR:eyes/eye-scale-incr':.45,'LR:cheek/cheek-volume-decr':.45,'nose/nose-scale-vert-incr':.25})
+E['saulo']=dict(B_,gen='male',idade={'young':.78,'old':.22},pele=h('#C28B63'),labio=h('#9C5A4A'),cabelo=h('#1E130C'),iris='#3E2715',tunica=h('#8E2C2C'),faixa=h('#2B3550'),saia=1.4,
+   estilo='curto',compr=.5,passos=7,fios=4400,largura=.06,onda=2.0,vol=1.0,franja=.5,barba=.9,extra={'head/head-oval':.35,'LR:eyes/eye-scale-incr':.4,'nose/nose-scale-vert-incr':.35,'nose/nose-volume-incr':.2})
+E['ananias']=dict(B_,gen='male',idade={'young':.35,'old':.65},pele=h('#C69572'),labio=h('#9E6556'),cabelo=h('#BDB6AA'),iris='#4C3A28',tunica=h('#2F558C'),faixa=h('#E6D8B6'),saia=1.4,
+   estilo='longo',compr=1.2,passos=9,onda=1.6,fios=4000,largura=.064,vol=.9,franja=.2,linha=.70,barba=1.7,extra={'head/head-oval':.5,'LR:eyes/eye-scale-incr':.4,'mouth/mouth-angles-up':.35})
 def leve(o,**k): 
     o=dict(o); o.update(lod=1,fios=950,largura=.15,passos=8 if o['estilo']=='longo' else 6,nbarba=900,lbarba=.065,sbarba=4,sob=90); o['sobl']=o.get('sobl',1)*1.2; o.update(k); return o
 for n in list(E): E[n+'_l']=leve(E[n])
