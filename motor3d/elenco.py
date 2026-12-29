@@ -34,6 +34,10 @@ E['saulo']=dict(B_,gen='male',idade={'young':.78,'old':.22},pele=h('#C28B63'),la
    estilo='curto',compr=.5,passos=7,fios=4400,largura=.06,onda=2.0,vol=1.0,franja=.5,barba=.9,extra={'head/head-oval':.35,'LR:eyes/eye-scale-incr':.4,'nose/nose-scale-vert-incr':.35,'nose/nose-volume-incr':.2})
 E['ananias']=dict(B_,gen='male',idade={'young':.35,'old':.65},pele=h('#C69572'),labio=h('#9E6556'),cabelo=h('#BDB6AA'),iris='#4C3A28',tunica=h('#2F558C'),faixa=h('#E6D8B6'),saia=1.4,
    estilo='longo',compr=1.2,passos=9,onda=1.6,fios=4000,largura=.064,vol=.9,franja=.2,linha=.70,barba=1.7,extra={'head/head-oval':.5,'LR:eyes/eye-scale-incr':.4,'mouth/mouth-angles-up':.35})
+E['silas']=dict(B_,gen='male',idade={'young':.9,'old':.1},pele=h('#C9946C'),labio=h('#A0604E'),cabelo=h('#5A3A22'),iris='#5A3A1C',tunica=h('#C08A2E'),faixa=h('#6E2E1E'),saia=1.4,
+   estilo='curto',compr=.75,passos=8,fios=4400,largura=.06,onda=2.6,vol=1.2,franja=.8,barba=.55,nbarba=4200,blush=.6,extra={'head/head-round':.3,'LR:eyes/eye-scale-incr':.5,'mouth/mouth-angles-up':.45,'nose/nose-scale-horiz-decr':.2})
+E['carcereiro']=dict(B_,gen='male',idade={'young':.55,'old':.45},peso='maxweight',pele=h('#B07B54'),labio=h('#8E5244'),cabelo=h('#16100B'),iris='#3A2412',tunica=h('#4E4A44'),faixa=h('#7A4A26'),saia=1.4,
+   estilo='curto',compr=.3,passos=6,fios=3200,largura=.06,onda=1,vol=.5,franja=.1,linha=.66,barba=1.3,extra={'head/head-square':.65,'LR:eyes/eye-scale-incr':.25,'nose/nose-scale-horiz-incr':.35,'nose/nose-volume-incr':.3,'LR:cheek/cheek-volume-incr':.3})
 def leve(o,**k): 
     o=dict(o); o.update(lod=1,fios=950,largura=.15,passos=8 if o['estilo']=='longo' else 6,nbarba=900,lbarba=.065,sbarba=4,sob=90); o['sobl']=o.get('sobl',1)*1.2; o.update(k); return o
 for n in list(E): E[n+'_l']=leve(E[n])
