@@ -42,6 +42,10 @@ E['viuva']=dict(B_,gen='female',idade={'young':.3,'old':.7},peso='minweight',pel
    estilo='preso',compr=1.0,passos=10,fios=3600,largura=.06,vol=.5,sobl=.7,blush=.35,linha=.70,extra={'head/head-oval':.6,'LR:eyes/eye-scale-incr':.45,'LR:cheek/cheek-volume-decr':.35,'mouth/mouth-angles-up':.25})
 E['rico']=dict(B_,gen='male',idade={'young':.45,'old':.55},peso='maxweight',pele=h('#C99068'),labio=h('#9E5C4C'),cabelo=h('#22160E'),iris='#3E2715',tunica=h('#25508F'),faixa=h('#D9A93A'),saia=1.5,diagonal=True,
    estilo='curto',compr=.5,passos=7,fios=3800,largura=.06,onda=1.4,vol=.9,franja=.3,linha=.64,barba=1.5,extra={'head/head-square':.3,'LR:eyes/eye-scale-incr':.3,'nose/nose-scale-vert-incr':.35,'nose/nose-volume-incr':.3,'LR:cheek/cheek-volume-incr':.35})
+E['adao']=dict(B_,gen='male',idade={'young':.92,'old':.08},pele=h('#C48D64'),labio=h('#A05E4C'),cabelo=h('#3A2414'),iris='#4A2E16',tunica=h('#D8C7A0'),faixa=h('#5E7A34'),saia=1.4,
+   estilo='curto',compr=.8,passos=8,fios=4600,largura=.06,onda=2.4,vol=1.2,franja=.6,barba=.7,nbarba=4600,blush=.5,extra={'head/head-oval':.4,'LR:eyes/eye-scale-incr':.45,'mouth/mouth-angles-up':.4})
+E['eva']=dict(B_,gen='female',idade={'young':1.0},pele=h('#CF9C78'),labio=h('#B85A50'),cabelo=h('#4A2A16'),iris='#5A3A1C',tunica=h('#E9DDBE'),faixa=h('#C9506A'),saia=1.35,
+   estilo='longo',compr=3.1,passos=14,onda=2.6,fios=4600,largura=.066,sobl=.7,blush=.75,extra={'head/head-oval':.6,'LR:eyes/eye-scale-incr':.65,'mouth/mouth-angles-up':.45})
 def leve(o,**k): 
     o=dict(o); o.update(lod=1,fios=950,largura=.15,passos=8 if o['estilo']=='longo' else 6,nbarba=900,lbarba=.065,sbarba=4,sob=90); o['sobl']=o.get('sobl',1)*1.2; o.update(k); return o
 for n in list(E): E[n+'_l']=leve(E[n])
